@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HS Student Toolkit</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  body { display: flex; flex-direction: column; }
+  .toolbar {
+    background: #0f2035;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 4px;
+    flex-shrink: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .toolbar-brand {
+    color: rgba(255,255,255,0.9);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-right: 16px;
+    white-space: nowrap;
+  }
+  .toolbar-brand span {
+    background: #2a9d8f;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-left: 8px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.55);
+    padding: 7px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    transition: all 0.15s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.85); }
+  .tab-btn.active { background: rgba(255,255,255,0.13); color: #ffffff; }
+  .tab-btn .tab-icon { font-size: 15px; }
+  .frame-wrap { flex: 1; position: relative; overflow: hidden; }
+  .tab-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: none;
+    background: #f4f2ed;
+  }
+  .tab-frame.active { display: block; }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-brand">Student Toolkit <span>HS</span></div>
+  <button class="tab-btn active" onclick="showTab('sat')" id="btn-sat"><span class="tab-icon">📚</span> SAT Prep</button>
+  <button class="tab-btn" onclick="showTab('test')" id="btn-test"><span class="tab-icon">📝</span> Test Review</button>
+  <button class="tab-btn" onclick="showTab('planner')" id="btn-planner"><span class="tab-icon">📅</span> Weekly Planner</button>
+</div>
+
+<div class="frame-wrap">
+  <iframe class="tab-frame active" id="frame-sat"></iframe>
+  <iframe class="tab-frame" id="frame-test"></iframe>
+  <iframe class="tab-frame" id="frame-planner"></iframe>
+</div>
+
+<script>
+  function showTab(name) {
+    ['sat','test','planner'].forEach(function(t) {
+      document.getElementById('frame-' + t).classList.toggle('active', t === name);
+      document.getElementById('btn-' + t).classList.toggle('active', t === name);
+    });
+  }
+
+  document.getElementById('frame-sat').srcdoc = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAT Prep Plan</title>
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --teal: #1B6CA8;
+    --teal-light: #2A9D8F;
+    --gold: #E9C46A;
+    --coral: #E76F51;
+    --light-bg: #F4F7FB;
+    --card-bg: #FFFFFF;
+    --text: #1A1A2E;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --green: #2D9C6B;
+    --purple: #7C3AED;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--light-bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, #1B3A5C 100%);
+    color: white;
+    padding: 48px 32px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(43, 157, 143, 0.12);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(233, 196, 106, 0.08);
+  }
+  .header-inner { max-width: 960px; margin: 0 auto; position: relative; z-index: 1; }
+  .tag { display: inline-block; background: var(--teal-light); color: white; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+  header h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 8px; }
+  header p { font-size: 1.05rem; color: rgba(255,255,255,0.75); max-width: 560px; }
+  .header-meta { display: flex; gap: 24px; margin-top: 24px; flex-wrap: wrap; }
+  .meta-item { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: rgba(255,255,255,0.7); }
+  .meta-item span.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+  /* LAYOUT */
+  main { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* SECTION HEADERS */
+  .section-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .section-title .line { flex: 1; height: 2px; background: var(--border); margin-left: 8px; }
+
+  section { margin-bottom: 48px; }
+
+  /* CARDS */
+  .card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+    border: 1px solid var(--border);
+  }
+
+  /* SNAPSHOT GRID */
+  .snapshot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .subject-chip {
+    border-radius: 12px;
+    padding: 14px 12px;
+    text-align: center;
+    border: 2px solid transparent;
+  }
+  .subject-chip .subj { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
+  .subject-chip .grade { font-size: 1.6rem; font-weight: 800; }
+  .subject-chip .label { font-size: 0.7rem; color: var(--muted); }
+  .chip-green { background: #ECFDF5; border-color: #6EE7B7; }
+  .chip-green .grade { color: var(--green); }
+  .chip-blue { background: #EFF6FF; border-color: #93C5FD; }
+  .chip-blue .grade { color: var(--teal); }
+  .chip-amber { background: #FFFBEB; border-color: #FCD34D; }
+  .chip-amber .grade { color: #D97706; }
+  .chip-red { background: #FEF2F2; border-color: #FCA5A5; }
+  .chip-red .grade { color: var(--coral); }
+  .chip-gray { background: #F9FAFB; border-color: #D1D5DB; }
+  .chip-gray .grade { color: var(--muted); }
+
+  .insight-box {
+    background: linear-gradient(135deg, #EFF6FF, #F0FDF4);
+    border: 1px solid #BFDBFE;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 0.9rem;
+    color: var(--text);
+    margin-top: 12px;
+  }
+  .insight-box strong { color: var(--teal); }
+
+  /* SAT FORMAT */
+  .format-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .format-block {
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .format-block h4 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 12px; }
+  .format-block.rw { background: #EFF6FF; border: 1px solid #BFDBFE; }
+  .format-block.rw h4 { color: var(--teal); }
+  .format-block.math { background: #F5F3FF; border: 1px solid #C4B5FD; }
+  .format-block.math h4 { color: var(--purple); }
+  .format-item { display: flex; justify-content: space-between; font-size: 0.85rem; padding: 5px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+  .format-item:last-child { border: none; }
+  .format-item .val { font-weight: 700; }
+  .scoring-note {
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    margin-top: 16px;
+    color: #065F46;
+  }
+
+  /* STUDY METHODS */
+  .methods-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .method-card {
+    border-radius: 14px;
+    padding: 20px;
+    border: 1px solid transparent;
+  }
+  .method-card .method-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .method-card .badge { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .method-card h4 { font-size: 0.95rem; font-weight: 800; }
+  .method-card .by { font-size: 0.72rem; color: var(--muted); }
+  .method-card p { font-size: 0.85rem; line-height: 1.55; margin-bottom: 10px; }
+  .method-card .how-to { font-size: 0.8rem; background: rgba(0,0,0,0.04); border-radius: 8px; padding: 10px 12px; }
+  .method-card .how-to strong { display: block; margin-bottom: 4px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .method-card .riley-note { display: flex; gap: 6px; align-items: flex-start; font-size: 0.78rem; margin-top: 8px; color: var(--teal); font-style: italic; }
+
+  .m-feynman { background: #FFF7ED; border-color: #FED7AA; }
+  .m-feynman .badge { background: #FEF3C7; }
+  .m-feynman h4 { color: #92400E; }
+  .m-spaced { background: #EFF6FF; border-color: #BFDBFE; }
+  .m-spaced .badge { background: #DBEAFE; }
+  .m-spaced h4 { color: #1E40AF; }
+  .m-dump { background: #F0FDF4; border-color: #A7F3D0; }
+  .m-dump .badge { background: #D1FAE5; }
+  .m-dump h4 { color: #065F46; }
+  .m-active { background: #F5F3FF; border-color: #DDD6FE; }
+  .m-active .badge { background: #EDE9FE; }
+  .m-active h4 { color: #5B21B6; }
+  .m-interleave { background: #FFF1F2; border-color: #FECDD3; }
+  .m-interleave .badge { background: #FFE4E6; }
+  .m-interleave h4 { color: #9F1239; }
+  .m-pomodoro { background: #F0FDFA; border-color: #99F6E4; }
+  .m-pomodoro .badge { background: #CCFBF1; }
+  .m-pomodoro h4 { color: #0F766E; }
+
+  /* YOUTUBE */
+  .yt-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .yt-card {
+    border-radius: 14px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    background: white;
+  }
+  .yt-card .yt-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .yt-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; color: white; flex-shrink: 0; }
+  .yt-card h4 { font-size: 0.9rem; font-weight: 800; }
+  .yt-card .handle { font-size: 0.72rem; color: var(--muted); }
+  .yt-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; margin-bottom: 8px; }
+  .yt-tag { display: inline-block; font-size: 0.68rem; font-weight: 600; padding: 2px 8px; border-radius: 20px; margin: 2px 2px 2px 0; }
+  .tag-blue { background: #DBEAFE; color: #1E40AF; }
+  .tag-green { background: #D1FAE5; color: #065F46; }
+  .tag-purple { background: #EDE9FE; color: #5B21B6; }
+  .tag-orange { background: #FEF3C7; color: #92400E; }
+  .tag-red { background: #FFE4E6; color: #9F1239; }
+  .yt-riley { font-size: 0.75rem; color: var(--teal); font-style: italic; margin-top: 6px; }
+
+  /* WEEKLY PLAN */
+  .week-accordion { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+  .week-row {
+    border-bottom: 1px solid var(--border);
+    background: white;
+  }
+  .week-row:last-child { border-bottom: none; }
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    cursor: pointer;
+    transition: background 0.15s;
+    user-select: none;
+  }
+  .week-header:hover { background: var(--light-bg); }
+  .week-num {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 800;
+    flex-shrink: 0;
+  }
+  .week-header h4 { font-size: 0.9rem; font-weight: 700; flex: 1; }
+  .week-header .focus { font-size: 0.78rem; color: var(--muted); }
+  .week-header .chevron { color: var(--muted); transition: transform 0.2s; font-size: 14px; }
+  .week-row.open .chevron { transform: rotate(90deg); }
+  .week-body { display: none; padding: 0 20px 16px 64px; }
+  .week-row.open .week-body { display: block; }
+  .day-list { list-style: none; }
+  .day-list li { display: flex; gap: 10px; padding: 6px 0; font-size: 0.85rem; border-bottom: 1px solid #F3F4F6; }
+  .day-list li:last-child { border: none; }
+  .day-name { font-weight: 700; min-width: 84px; color: var(--navy); }
+  .day-task { flex: 1; color: var(--muted); }
+  .day-method { font-size: 0.72rem; background: #F3F4F6; padding: 2px 8px; border-radius: 10px; align-self: flex-start; margin-top: 2px; }
+
+  /* TEST STRATEGIES */
+  .strat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .strat-card {
+    border-radius: 12px;
+    padding: 18px 20px;
+    border: 1px solid transparent;
+  }
+  .strat-card h4 { font-size: 0.9rem; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .strat-card p { font-size: 0.83rem; line-height: 1.55; color: var(--muted); }
+  .strat-card .strat-steps { margin-top: 10px; padding-left: 16px; font-size: 0.82rem; color: var(--text); }
+  .strat-card .strat-steps li { padding: 3px 0; }
+  .s1 { background: #FFF7ED; border-color: #FED7AA; }
+  .s2 { background: #EFF6FF; border-color: #BFDBFE; }
+  .s3 { background: #F5F3FF; border-color: #DDD6FE; }
+  .s4 { background: #F0FDF4; border-color: #A7F3D0; }
+  .s5 { background: #FFF1F2; border-color: #FECDD3; }
+  .s6 { background: #FFFBEB; border-color: #FCD34D; }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #F3F4F6;
+    font-size: 0.88rem;
+  }
+  .checklist li:last-child { border: none; }
+  .check-box {
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .checklist li.done .check-box {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .checklist li.done .check-box::after {
+    content: '✓';
+    color: white;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+  .checklist li.done .check-text { text-decoration: line-through; color: var(--muted); }
+
+  /* RESOURCES */
+  .resources-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .resource-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .resource-icon { font-size: 24px; flex-shrink: 0; }
+  .resource-item h5 { font-size: 0.88rem; font-weight: 700; margin-bottom: 2px; }
+  .resource-item p { font-size: 0.78rem; color: var(--muted); }
+  .resource-item .free-badge { font-size: 0.65rem; font-weight: 700; background: #D1FAE5; color: #065F46; padding: 2px 8px; border-radius: 20px; display: inline-block; margin-top: 4px; }
+  .resource-item .paid-badge { font-size: 0.65rem; font-weight: 700; background: #FEF3C7; color: #92400E; padding: 2px 8px; border-radius: 20px; display: inline-block; margin-top: 4px; }
+
+  /* QUOTE CALLOUT */
+  .callout {
+    border-left: 4px solid var(--teal-light);
+    background: linear-gradient(135deg, #F0FDF9, #EFF6FF);
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--text);
+    margin: 20px 0;
+  }
+  .callout strong { color: var(--teal); font-style: normal; }
+
+  /* PROGRESS TRACKER */
+  .progress-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .progress-table th { text-align: left; padding: 10px 14px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); border-bottom: 2px solid var(--border); }
+  .progress-table td { padding: 12px 14px; border-bottom: 1px solid #F3F4F6; vertical-align: middle; }
+  .progress-table tr:last-child td { border: none; }
+  .progress-bar-wrap { background: #F3F4F6; border-radius: 99px; height: 8px; width: 140px; }
+  .progress-bar-fill { height: 100%; border-radius: 99px; }
+  .priority-badge { font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+  .p-high { background: #FFE4E6; color: #9F1239; }
+  .p-med { background: #FEF3C7; color: #92400E; }
+  .p-low { background: #D1FAE5; color: #065F46; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 32px;
+    font-size: 0.8rem;
+  }
+  footer strong { color: white; }
+
+  /* RESPONSIVE */
+  @media (max-width: 680px) {
+    header h1 { font-size: 1.8rem; }
+    .methods-grid, .strat-grid, .resources-grid, .format-grid { grid-template-columns: 1fr; }
+    .yt-grid { grid-template-columns: 1fr; }
+    .snapshot-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="tag">🎯 SAT Prep</div>
+    <h1>SAT Prep Plan</h1>
+    <p>A complete prep guide built on study science — Digital SAT format, proven study methods, YouTube channels, a 12-week schedule, and test strategies.</p>
+    <div class="header-meta">
+      <div class="meta-item"><span class="dot"></span> Digital SAT Format</div>
+      <div class="meta-item"><span class="dot"></span> 12-Week Study Plan</div>
+      <div class="meta-item"><span class="dot"></span> Science-Backed Methods</div>
+    </div>
+  </div>
+  </div>
+</header>
+
+<main>
+
+
+
+  <!-- SECTION 2: THE TEST ITSELF -->
+  <section>
+    <div class="section-title">
+      <div class="icon" style="background:#F5F3FF;">📋</div>
+      How the Digital SAT Works
+      <div class="line"></div>
+    </div>
+    <div class="card">
+      <div class="format-grid">
+        <div class="format-block rw">
+          <h4>📖 Reading &amp; Writing (Half Your Score)</h4>
+          <div class="format-item"><span>Module 1</span><span class="val">32 min · 27 questions</span></div>
+          <div class="format-item"><span>Module 2</span><span class="val">32 min · 27 questions</span></div>
+          <div class="format-item"><span>Question types</span><span class="val">Short passages + MCQ</span></div>
+          <div class="format-item"><span>Skills tested</span><span class="val">Craft &amp; Structure, Evidence, Grammar, Expression</span></div>
+          <div class="format-item"><span>Score range</span><span class="val">200–800</span></div>
+        </div>
+        <div class="format-block math">
+          <h4>🔢 Math (Other Half)</h4>
+          <div class="format-item"><span>Module 1</span><span class="val">35 min · 22 questions</span></div>
+          <div class="format-item"><span>Module 2</span><span class="val">35 min · 22 questions</span></div>
+          <div class="format-item"><span>Question types</span><span class="val">75% MCQ · 25% Free Response</span></div>
+          <div class="format-item"><span>Topics</span><span class="val">Algebra, Advanced Math, Data Analysis, Geometry</span></div>
+          <div class="format-item"><span>Score range</span><span class="val">200–800</span></div>
+        </div>
+      </div>
+      <div class="scoring-note">
+        ✅ <strong>No penalty for wrong answers.</strong> The SAT uses rights-only scoring — always answer every question, even if you're guessing. The adaptive structure means your performance in Module 1 determines how hard Module 2 gets, so a strong first module is the biggest leverage point on the test.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: STUDY METHODS -->
+  <section>
+    <div class="section-title">
+      <div class="icon" style="background:#FFF7ED;">🧠</div>
+      Best Study Methods (Science-Backed)
+      <div class="line"></div>
+    </div>
+    <div class="callout">
+      Each of these methods is backed by cognitive science, not just habit. The best results come from understanding <strong>why</strong> something works — not just going through the motions.
+    </div>
+    <div class="methods-grid">
+
+      <div class="method-card m-feynman">
+        <div class="method-header">
+          <div class="badge">💡</div>
+          <div>
+            <h4>The Feynman Technique</h4>
+            <div class="by">Popularised by Richard Feynman, Nobel Physicist</div>
+          </div>
+        </div>
+        <p>The single best method for understanding, not just memorising. When you can explain a concept simply — like you're teaching a 10-year-old — it reveals exactly where your understanding has gaps.</p>
+        <div class="how-to">
+          <strong>How to use it for SAT:</strong>
+          After studying a math concept (e.g. linear equations), close the book and write out: (1) what the concept is, (2) an example, (3) where you get confused. Anything you can't explain simply = your study focus.
+        </div>
+        <div class="riley-note">💬 Use this for any topic you miss twice in a row.</div>
+      </div>
+
+      <div class="method-card m-spaced">
+        <div class="method-header">
+          <div class="badge">📅</div>
+          <div>
+            <h4>Spaced Repetition</h4>
+            <div class="by">Ebbinghaus Forgetting Curve · Anki method</div>
+          </div>
+        </div>
+        <p>Your brain forgets information in a predictable curve. Spaced repetition fights this by reviewing material just as you're about to forget it — making each review more efficient than the last.</p>
+        <div class="how-to">
+          <strong>How to use it for SAT:</strong>
+          After each study session, note what you struggled with. Review those topics again: 24 hours later, then 3 days later, then a week later. Use Anki (free app) for vocab and grammar rules.
+        </div>
+        <div class="riley-note">💬 Use spaced rep to stay sharp on strengths, not just to close gaps.</div>
+      </div>
+
+      <div class="method-card m-dump">
+        <div class="method-header">
+          <div class="badge">📝</div>
+          <div>
+            <h4>Brain Dump / Mind Dump</h4>
+            <div class="by">Used by Justin Sung, Thomas Frank</div>
+          </div>
+        </div>
+        <p>Before studying a topic, write down everything you already know about it — without notes. This activates prior knowledge, shows you what you actually know (vs. what you think you know), and reduces study overwhelm.</p>
+        <div class="how-to">
+          <strong>How to use it for SAT:</strong>
+          Before each practice test section, spend 5 minutes brain-dumping everything you know about that section type. After the test, compare — what did you forget to apply?
+        </div>
+        <div class="riley-note">💬 Especially useful for writing/grammar — often you know the rule, just not consciously.</div>
+      </div>
+
+      <div class="method-card m-active">
+        <div class="method-header">
+          <div class="badge">🎯</div>
+          <div>
+            <h4>Active Recall</h4>
+            <div class="by">Peterson &amp; Peterson, 1959 · Ali Abdaal's #1 method</div>
+          </div>
+        </div>
+        <p>Retrieval practice — testing yourself from memory rather than re-reading — has consistently been shown in research to produce 2–3x better retention than passive review. Re-reading your notes is the most common study trap.</p>
+        <div class="how-to">
+          <strong>How to use it for SAT:</strong>
+          After every practice test, cover your answers and redo the questions you got wrong from memory. Use flashcards for grammar rules. Quiz yourself on math formulas without looking.
+        </div>
+        <div class="riley-note">💬 Directly supports the pattern-recognition review method.</div>
+      </div>
+
+      <div class="method-card m-interleave">
+        <div class="method-header">
+          <div class="badge">🔀</div>
+          <div>
+            <h4>Interleaving</h4>
+            <div class="by">Rohrer &amp; Taylor, 2007 · Recommended by Crimson Education</div>
+          </div>
+        </div>
+        <p>Instead of studying one topic in one big block (e.g. 2 hours of pure algebra), mixing up different topics in a single session forces your brain to constantly retrieve the right approach — which is exactly what the SAT asks you to do.</p>
+        <div class="how-to">
+          <strong>How to use it for SAT:</strong>
+          In a single 60-minute session: 20 min algebra, 20 min reading passages, 20 min grammar — don't block by subject. This feels harder but produces better test-day performance.
+        </div>
+        <div class="riley-note">💬 Recommended for mid-prep sessions once you know each section's basics.</div>
+      </div>
+
+      <div class="method-card m-pomodoro">
+        <div class="method-header">
+          <div class="badge">⏱️</div>
+          <div>
+            <h4>Pomodoro Technique</h4>
+            <div class="by">Francesco Cirillo · Used by Ali Abdaal</div>
+          </div>
+        </div>
+        <p>25 minutes of focused study, 5 minute break. After 4 rounds, take a longer 20-minute break. This matches your working memory capacity and prevents the slow cognitive drift that kills long study sessions.</p>
+        <div class="how-to">
+          <strong>How to use it for SAT:</strong>
+          Use one Pomodoro per topic per session. A 2-hour study block = 4 Pomodoros covering 4 different topics. Timer apps: Forest (free), Focus To-Do, or just your phone.
+        </div>
+        <div class="riley-note">💬 Ideal for busy days — even 2 Pomodoros counts.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 4: YOUTUBE CHANNELS -->
+  <section>
+    <div class="section-title">
+      <div class="icon" style="background:#FFF1F2;">▶️</div>
+      Best YouTube Channels for You
+      <div class="line"></div>
+    </div>
+    <div class="yt-grid">
+
+      <div class="yt-card">
+        <div class="yt-header">
+          <div class="yt-avatar" style="background: linear-gradient(135deg, #667eea, #764ba2);">JS</div>
+          <div>
+            <h4>Justin Sung</h4>
+            <div class="handle">@JustinSung</div>
+          </div>
+        </div>
+        <p>Former medical student turned learning coach. His content on how to actually learn (not just study) is the single best use of your pre-session time.</p>
+        <div>
+          <span class="yt-tag tag-purple">Study Science</span>
+          <span class="yt-tag tag-blue">Mind Mapping</span>
+          <span class="yt-tag tag-purple">Deep Learning</span>
+        </div>
+        <div class="yt-riley">Start with: "Why You're Studying Wrong" and "How I Study Smarter Not Harder"</div>
+      </div>
+
+      <div class="yt-card">
+        <div class="yt-header">
+          <div class="yt-avatar" style="background: linear-gradient(135deg, #11998e, #38ef7d);">AA</div>
+          <div>
+            <h4>Ali Abdaal</h4>
+            <div class="handle">@aliabdaal</div>
+          </div>
+        </div>
+        <p>Cambridge-trained doctor with a massive library on evidence-based study techniques including active recall, spaced repetition, and productivity systems.</p>
+        <div>
+          <span class="yt-tag tag-green">Active Recall</span>
+          <span class="yt-tag tag-green">Spaced Rep</span>
+          <span class="yt-tag tag-blue">Study Systems</span>
+        </div>
+        <div class="yt-riley">Start with: "The Most Powerful Way to Remember What You Study"</div>
+      </div>
+
+      <div class="yt-card">
+        <div class="yt-header">
+          <div class="yt-avatar" style="background: linear-gradient(135deg, #f093fb, #f5576c);">TF</div>
+          <div>
+            <h4>Thomas Frank</h4>
+            <div class="handle">@ThomasFrank</div>
+          </div>
+        </div>
+        <p>No-nonsense study techniques and Notion/Anki tutorials. His Anki guides are the gold standard for spaced repetition setup — great for SAT vocab.</p>
+        <div>
+          <span class="yt-tag tag-orange">Anki</span>
+          <span class="yt-tag tag-blue">Flashcards</span>
+          <span class="yt-tag tag-green">Productivity</span>
+        </div>
+        <div class="yt-riley">Start with: "Anki: The Most Powerful Study Tool You'll Ever Use"</div>
+      </div>
+
+      <div class="yt-card">
+        <div class="yt-header">
+          <div class="yt-avatar" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">PW</div>
+          <div>
+            <h4>PrepWithPeter (Prepwise)</h4>
+            <div class="handle">@PrepWithPeter</div>
+          </div>
+        </div>
+        <p>SAT-specific content by a perfect-scorer. Excellent for digital SAT strategy, section walkthroughs, and the exact question types you'll see on test day.</p>
+        <div>
+          <span class="yt-tag tag-blue">Digital SAT</span>
+          <span class="yt-tag tag-blue">Reading Tips</span>
+          <span class="yt-tag tag-blue">Walkthroughs</span>
+        </div>
+        <div class="yt-riley">Start with: "I Scored 1600 — Here's My Exact Strategy"</div>
+      </div>
+
+      <div class="yt-card">
+        <div class="yt-header">
+          <div class="yt-avatar" style="background: linear-gradient(135deg, #f7971e, #ffd200);">KA</div>
+          <div>
+            <h4>Khan Academy SAT</h4>
+            <div class="handle">@khanacademy</div>
+          </div>
+        </div>
+        <p>Official SAT partner with College Board. Free practice tests, personalised question sets, and video explanations for every concept. Non-negotiable resource.</p>
+        <div>
+          <span class="yt-tag tag-orange">Official Prep</span>
+          <span class="yt-tag tag-orange">Free Tests</span>
+          <span class="yt-tag tag-green">All Sections</span>
+        </div>
+        <div class="yt-riley">Use the website (khanacademy.org/SAT) more than YouTube — it's interactive.</div>
+      </div>
+
+      <div class="yt-card">
+        <div class="yt-header">
+          <div class="yt-avatar" style="background: linear-gradient(135deg, #30cfd0, #330867);">ME</div>
+          <div>
+            <h4>Mario's Math Tutoring</h4>
+            <div class="handle">@MariosMathTutoring</div>
+          </div>
+        </div>
+        <p>The clearest explanations of SAT Math concepts on YouTube. Especially good for Algebra and Advanced Math — the two biggest gaps to close for your score target.</p>
+        <div>
+          <span class="yt-tag tag-purple">Algebra</span>
+          <span class="yt-tag tag-purple">Advanced Math</span>
+          <span class="yt-tag tag-blue">SAT Math</span>
+        </div>
+        <div class="yt-riley">Search: "SAT Math" on his channel — extremely clear and concise.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 5: TEST-TAKING STRATEGIES -->
+  <section>
+    <div class="section-title">
+      <div class="icon" style="background:#F0FDF4;">⚡</div>
+      Test-Taking Strategies
+      <div class="line"></div>
+    </div>
+    <div class="strat-grid">
+
+      <div class="strat-card s1">
+        <h4>⏱️ Time Management</h4>
+        <p>Budget your time per question before the section starts. Reading &amp; Writing gives you ~71 seconds per question. Math gives ~96 seconds. Know when to move on.</p>
+        <ol class="strat-steps">
+          <li>Answer easy questions first — build momentum</li>
+          <li>Mark difficult questions and return later</li>
+          <li>Aim to have 3–5 min at the end to review</li>
+          <li>Never spend more than 90 sec on any single question</li>
+        </ol>
+      </div>
+
+      <div class="strat-card s2">
+        <h4>🔍 Process of Elimination</h4>
+        <p>Even if you don't know the right answer, eliminating wrong answers improves your odds from 25% to 50%+ per question. It's a skill, not a shortcut.</p>
+        <ol class="strat-steps">
+          <li>Cross out answers that are clearly wrong</li>
+          <li>Look for extreme language ("always", "never") — usually wrong</li>
+          <li>In reading: eliminate answers that go beyond the passage</li>
+          <li>In math: plug in numbers to test answer choices</li>
+        </ol>
+      </div>
+
+      <div class="strat-card s3">
+        <h4>🏃 Strategic Skipping</h4>
+        <p>The SAT is adaptive — your Module 1 score matters. A correct answer on an easy question is worth the same as a hard one. Don't get stuck on hard questions early.</p>
+        <ol class="strat-steps">
+          <li>Flag hard questions immediately — don't debate</li>
+          <li>Get through all questions once first</li>
+          <li>Return to flagged questions with remaining time</li>
+          <li>Always guess before time runs out — no penalty</li>
+        </ol>
+      </div>
+
+      <div class="strat-card s4">
+        <h4>🔎 Error Detection / Pattern Recognition</h4>
+        <p>After every practice test, analyse your wrong answers to find patterns — question types or topics you consistently miss.</p>
+        <ol class="strat-steps">
+          <li>Categorise each missed question by type</li>
+          <li>Track across 3+ tests — what appears most often?</li>
+          <li>Study that pattern specifically, not randomly</li>
+          <li>Re-do the missed questions from memory 24 hours later</li>
+        </ol>
+      </div>
+
+      <div class="strat-card s5">
+        <h4>📖 Reading Passage Strategy</h4>
+        <p>Digital SAT passages are short (100–150 words each). Don't over-read — you'll waste time. The answer is always supported by text evidence. No inference from outside.</p>
+        <ol class="strat-steps">
+          <li>Read the question first, then the passage</li>
+          <li>Every answer must be supported by explicit text</li>
+          <li>For vocab-in-context: try each answer in the sentence</li>
+          <li>Main idea questions: answer based on the full passage</li>
+        </ol>
+      </div>
+
+      <div class="strat-card s6">
+        <h4>✏️ Math Free Response Strategy</h4>
+        <p>25% of math is free response (student-produced). No answer choices to fall back on — you must generate the answer. These are also often worth attempting even partially.</p>
+        <ol class="strat-steps">
+          <li>Show your work — it helps you catch errors</li>
+          <li>Check if decimals or fractions are acceptable</li>
+          <li>If stuck, try working backwards from a logical answer</li>
+          <li>Estimation can confirm if your answer is in the right range</li>
+        </ol>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 6: WEEKLY STUDY PLAN -->
+  <section>
+    <div class="section-title">
+      <div class="icon" style="background:#FFF7ED;">📆</div>
+      12-Week Study Plan (Click to Expand)
+      <div class="line"></div>
+    </div>
+    <div class="callout">
+      Designed for <strong>1 hour per day</strong>, 5 days per week. On busy weeks, even 2 Pomodoros (50 min) keeps momentum going. Focus on one section per session.
+    </div>
+    <div class="week-accordion">
+
+      <div class="week-row open">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <div class="week-num" style="background:#DBEAFE;color:#1E40AF;">1–2</div>
+          <h4>Phase 1: Diagnose & Baseline</h4>
+          <span class="focus">Full practice test + error analysis</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="week-body">
+          <ul class="day-list">
+            <li><span class="day-name">Mon</span><span class="day-task">Take a full Khan Academy SAT practice test (timed, no breaks). Score yourself.</span><span class="day-method">Practice</span></li>
+            <li><span class="day-name">Tue</span><span class="day-task">Error analysis — categorise every wrong answer by type (algebra, vocab, grammar, etc.)</span><span class="day-method">Pattern Recognition</span></li>
+            <li><span class="day-name">Wed</span><span class="day-task">Brain dump: write everything you know about Algebra without notes. Check gaps.</span><span class="day-method">Brain Dump</span></li>
+            <li><span class="day-name">Thu</span><span class="day-task">Feynman your top 5 missed question types from your error log.</span><span class="day-method">Feynman</span></li>
+            <li><span class="day-name">Fri</span><span class="day-task">Khan Academy personalised practice session (uses your test to assign topics)</span><span class="day-method">Active Recall</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="week-row">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <div class="week-num" style="background:#EDE9FE;color:#5B21B6;">3–4</div>
+          <h4>Phase 2: Math Foundation</h4>
+          <span class="focus">Algebra · Advanced Math · Data Analysis</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="week-body">
+          <ul class="day-list">
+            <li><span class="day-name">Mon</span><span class="day-task">Linear equations and inequalities — Mario's Math Tutoring video + 15 practice problems</span><span class="day-method">Active Recall</span></li>
+            <li><span class="day-name">Tue</span><span class="day-task">Feynman linear equations: explain them without notes, identify gaps</span><span class="day-method">Feynman</span></li>
+            <li><span class="day-name">Wed</span><span class="day-task">Quadratics and functions — video + problems + spaced rep review of Monday's gaps</span><span class="day-method">Interleaving</span></li>
+            <li><span class="day-name">Thu</span><span class="day-task">Data analysis (ratios, percentages, graphs) — Khan Academy unit</span><span class="day-method">Active Recall</span></li>
+            <li><span class="day-name">Fri</span><span class="day-task">Full Math section practice (timed) + error log update</span><span class="day-method">Practice</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="week-row">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <div class="week-num" style="background:#D1FAE5;color:#065F46;">5–6</div>
+          <h4>Phase 3: Reading & Writing Foundation</h4>
+          <span class="focus">Grammar · Craft &amp; Structure · Evidence</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="week-body">
+          <ul class="day-list">
+            <li><span class="day-name">Mon</span><span class="day-task">Grammar rules: punctuation, sentence structure, subject-verb agreement. Anki deck creation.</span><span class="day-method">Spaced Rep</span></li>
+            <li><span class="day-name">Tue</span><span class="day-task">Reading strategy: short-passage drills — read question first, answer from text only.</span><span class="day-method">Active Recall</span></li>
+            <li><span class="day-name">Wed</span><span class="day-task">Evidence-based questions: practice finding textual support for every answer.</span><span class="day-method">Active Recall</span></li>
+            <li><span class="day-name">Thu</span><span class="day-task">Vocab-in-context drills: use your strong vocabulary as a leverage point.</span><span class="day-method">Spaced Rep</span></li>
+            <li><span class="day-name">Fri</span><span class="day-task">Full Reading &amp; Writing section (timed) + error log update</span><span class="day-method">Practice</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="week-row">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <div class="week-num" style="background:#FEF3C7;color:#92400E;">7–8</div>
+          <h4>Phase 4: Interleaved Practice</h4>
+          <span class="focus">Mixed sections · Pattern reinforcement</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="week-body">
+          <ul class="day-list">
+            <li><span class="day-name">Mon</span><span class="day-task">Mixed session: 20 min Math + 20 min Grammar + 20 min Reading — no subject blocking</span><span class="day-method">Interleaving</span></li>
+            <li><span class="day-name">Tue</span><span class="day-task">Spaced rep review: go back to your error log from Weeks 1–6 and redo those questions</span><span class="day-method">Spaced Rep</span></li>
+            <li><span class="day-name">Wed</span><span class="day-task">Free response math practice + Feynman any concept you couldn't explain</span><span class="day-method">Feynman</span></li>
+            <li><span class="day-name">Thu</span><span class="day-task">Full timed section (alternate: one Math, one R&amp;W per week)</span><span class="day-method">Practice</span></li>
+            <li><span class="day-name">Fri</span><span class="day-task">Watch 1 PrepWithPeter strategy video + apply it in 10-question drill</span><span class="day-method">Application</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="week-row">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <div class="week-num" style="background:#FFE4E6;color:#9F1239;">9–10</div>
+          <h4>Phase 5: Full Practice Tests</h4>
+          <span class="focus">Simulate real conditions · Score tracking</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="week-body">
+          <ul class="day-list">
+            <li><span class="day-name">Sat/Sun</span><span class="day-task">Full timed practice test (2hrs 14min, simulated test day conditions — quiet, no phone)</span><span class="day-method">Simulation</span></li>
+            <li><span class="day-name">Mon</span><span class="day-task">Deep error analysis — categorise every wrong answer by type AND reason (knowledge gap vs. careless error vs. time)</span><span class="day-method">Pattern Recognition</span></li>
+            <li><span class="day-name">Tue–Thu</span><span class="day-task">Target the #1 pattern from your error log with focused study (Feynman + practice)</span><span class="day-method">Active Recall</span></li>
+            <li><span class="day-name">Fri</span><span class="day-task">Re-do ONLY your missed questions from the weekend test, from memory</span><span class="day-method">Active Recall</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="week-row">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <div class="week-num" style="background:#CCFBF1;color:#0F766E;">11–12</div>
+          <h4>Phase 6: Final Sprint &amp; Confidence</h4>
+          <span class="focus">Review gaps · Test-day prep · Light maintenance</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="week-body">
+          <ul class="day-list">
+            <li><span class="day-name">Mon</span><span class="day-task">Review your full error log from all previous tests — what patterns have you fully fixed? What remains?</span><span class="day-method">Review</span></li>
+            <li><span class="day-name">Tue</span><span class="day-task">One final full practice test under full conditions — aim for personal best</span><span class="day-method">Simulation</span></li>
+            <li><span class="day-name">Wed</span><span class="day-task">Light review: spaced rep on grammar rules + vocab. No new material.</span><span class="day-method">Spaced Rep</span></li>
+            <li><span class="day-name">Thu</span><span class="day-task">Mental prep: review your strongest areas. Visualise the test-day process. Sleep early.</span><span class="day-method">Confidence</span></li>
+            <li><span class="day-name">Test Day</span><span class="day-task">Good breakfast, no new studying. You've done the work. Trust the pattern recognition.</span><span class="day-method">🎯</span></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 7: PRIORITY TRACKER -->
+  <section>
+    <div class="section-title">
+      <div class="icon" style="background:#F0FDF4;">📈</div>
+      Your SAT Subject Priority
+      <div class="line"></div>
+    </div>
+    <div class="card">
+      <table class="progress-table">
+        <thead>
+          <tr>
+            <th>Subject/Skill</th>
+            <th>Current Level</th>
+            <th>SAT Relevance</th>
+            <th>Your Priority</th>
+            <th>Best Method</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Math Algebra</strong></td>
+            <td>Gr. 7–8</td>
+            <td>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:90%;background:#7C3AED;"></div></div>
+            </td>
+            <td><span class="priority-badge p-high">High</span></td>
+            <td>Feynman + Mario's Math</td>
+          </tr>
+          <tr>
+            <td><strong>Writing / Grammar</strong></td>
+            <td>Check your level</td>
+            <td>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:85%;background:#E76F51;"></div></div>
+            </td>
+            <td><span class="priority-badge p-high">High</span></td>
+            <td>Anki + Khan Academy</td>
+          </tr>
+          <tr>
+            <td><strong>Reading Passages</strong></td>
+            <td>Gr. 7–8</td>
+            <td>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:80%;background:#1B6CA8;"></div></div>
+            </td>
+            <td><span class="priority-badge p-med">Medium</span></td>
+            <td>Strategy + Active Recall</td>
+          </tr>
+          <tr>
+            <td><strong>Advanced Math</strong></td>
+            <td>Gr. 7–8</td>
+            <td>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:70%;background:#7C3AED;"></div></div>
+            </td>
+            <td><span class="priority-badge p-med">Medium</span></td>
+            <td>Interleaving + Mario's Math</td>
+          </tr>
+          <tr>
+            <td><strong>Data Analysis</strong></td>
+            <td>Unknown</td>
+            <td>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:65%;background:#1B6CA8;"></div></div>
+            </td>
+            <td><span class="priority-badge p-med">Medium</span></td>
+            <td>Khan Academy drills</td>
+          </tr>
+          <tr>
+            <td><strong>Vocabulary</strong></td>
+            <td>Gr. 10 ⭐</td>
+            <td>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:55%;background:#2D9C6B;"></div></div>
+            </td>
+            <td><span class="priority-badge p-low">Maintain</span></td>
+            <td>Spaced rep (Anki)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 8: FREE RESOURCES -->
+  <section>
+    <div class="section-title">
+      <div class="icon" style="background:#FFFBEB;">🔗</div>
+      Free Resources to Bookmark
+      <div class="line"></div>
+    </div>
+    <div class="resources-grid">
+      <div class="resource-item">
+        <div class="resource-icon">🟢</div>
+        <div>
+          <h5>Khan Academy SAT</h5>
+          <p>Official College Board partner. Free personalised practice, 8 full tests, video explanations.</p>
+          <span class="free-badge">100% FREE</span>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-icon">📱</div>
+        <div>
+          <h5>Anki (Flashcard App)</h5>
+          <p>Spaced repetition system for grammar rules and vocabulary. Desktop app is free.</p>
+          <span class="free-badge">FREE (Desktop)</span>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-icon">📄</div>
+        <div>
+          <h5>College Board Official Practice</h5>
+          <p>8 official Digital SAT practice tests at bluebook.collegeboard.org — the real thing.</p>
+          <span class="free-badge">FREE</span>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-icon">🌿</div>
+        <div>
+          <h5>Forest App (Focus Timer)</h5>
+          <p>Pomodoro timer that grows a virtual tree while you study. Blocks phone distractions.</p>
+          <span class="free-badge">FREE (Basic)</span>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-icon">📗</div>
+        <div>
+          <h5>Erica Meltzer's Grammar Book</h5>
+          <p>The best SAT grammar resource available — covers every tested rule systematically.</p>
+          <span class="paid-badge">~$20</span>
+        </div>
+      </div>
+      <div class="resource-item">
+        <div class="resource-icon">🔢</div>
+        <div>
+          <h5>Desmos (SAT Calculator)</h5>
+          <p>Graphing calculator built into the Digital SAT — get familiar with it now at desmos.com.</p>
+          <span class="free-badge">FREE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 9: CHECKLIST -->
+  <section>
+    <div class="section-title">
+      <div class="icon" style="background:#F5F3FF;">✅</div>
+      Your Getting-Started Checklist
+      <div class="line"></div>
+    </div>
+    <div class="card">
+      <ul class="checklist" id="checklist">
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">Create a free Khan Academy account and link your College Board account</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">Take your first full practice test on Khan Academy (timed, real conditions)</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">Create your error log — a simple doc tracking which question types you miss</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">Download Anki and create your first deck for SAT grammar rules</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">Watch Justin Sung's "Why You're Studying Wrong" video before your first study session</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">Try the Feynman technique on one math concept you missed in your practice test</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">Set up a Desmos account and spend 15 min learning the graphing calculator</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">Register your SAT test date at collegeboard.org</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-text">Block out your weekly study sessions in your calendar (even travel weeks count)</span></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>SAT Prep Guide</strong> · Alpha Anywhere<br>
+  <span style="font-size:0.72rem;margin-top:8px;display:block;">Based on: Khan Academy SAT Prep Plan · Crimson Education SAT Guide · Superprof SAT Study Guide · Coaching sessions July–August 2026</span>
+</footer>
+
+<script>
+  function toggleWeek(header) {
+    const row = header.parentElement;
+    row.classList.toggle('open');
+  }
+
+  function toggleCheck(item) {
+    item.classList.toggle('done');
+  }
+<\/script>
+
+</body>
+</html>
+`;
+  document.getElementById('frame-test').srcdoc = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Review</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f4f2ed;
+  --surface: #ffffff;
+  --border: #e5e0d6;
+  --border-soft: #ede9e0;
+  --text: #1a1918;
+  --muted: #8a8577;
+  --accent: #2d4a7a;
+  --accent-bg: #eef2f9;
+  --gold: #a37820;
+  --gold-bg: #fdf5e0;
+  --gold-border: #e8d08a;
+  --rush: #c0281f;
+  --rush-bg: #fde8e7;
+  --compute: #1850b0;
+  --compute-bg: #e2ecfd;
+  --knowledge: #1a6e2c;
+  --knowledge-bg: #e5f3e5;
+  --misread: #6d28c4;
+  --misread-bg: #ede9fe;
+}
+
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; }
+
+.header { background: var(--accent); color: #fff; padding: 26px 32px 22px; }
+.header-top { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+.header-title { font-size: 21px; font-weight: 700; letter-spacing: -.01em; }
+.header-subtitle { font-size: 13px; color: rgba(255,255,255,.5); }
+.header-fields { display: flex; gap: 14px; flex-wrap: wrap; }
+.hf { display: flex; flex-direction: column; gap: 4px; }
+.hf-label { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: rgba(255,255,255,.5); }
+.hf-input { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); border-radius: 7px; color: #fff; font-size: 13.5px; padding: 6px 10px; font-family: inherit; min-width: 130px; transition: background .15s, border-color .15s; }
+.hf-input::placeholder { color: rgba(255,255,255,.35); }
+.hf-input:focus { outline: none; border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.2); }
+.progress-row { margin-top: 18px; display: none; }
+.progress-track { background: rgba(255,255,255,.18); border-radius: 999px; height: 5px; overflow: hidden; }
+.progress-fill { height: 100%; background: rgba(255,255,255,.85); border-radius: 999px; width: 0%; transition: width .4s ease; }
+.progress-text { font-size: 11px; color: rgba(255,255,255,.5); margin-top: 5px; }
+
+.main { max-width: 820px; margin: 0 auto; padding: 24px 24px 72px; }
+
+.setup-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-bottom: 20px; }
+.section-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 14px; }
+.setup-rows { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+.setup-row { display: flex; align-items: flex-start; gap: 10px; }
+.row-num { width: 27px; height: 27px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 5px; }
+.row-inputs { flex: 1; display: grid; grid-template-columns: 1.5fr 1fr; gap: 8px; }
+.setup-input { border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px; font-size: 13px; font-family: inherit; color: var(--text); background: #faf9f5; transition: border-color .15s, background .15s; }
+.setup-input:focus { outline: none; border-color: var(--accent); background: #fff; }
+.setup-input::placeholder { color: #bfbbb0; }
+.del-btn { width: 27px; height: 27px; border-radius: 50%; border: 1px solid var(--border); background: none; cursor: pointer; color: var(--muted); font-size: 18px; line-height: 1; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 5px; transition: all .15s; }
+.del-btn:hover { background: #fde8e7; border-color: #f5b8b5; color: var(--rush); }
+.setup-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--border-soft); flex-wrap: wrap; }
+.add-btn { background: none; border: 1.5px dashed var(--border); border-radius: 8px; padding: 7px 14px; font-size: 13px; color: var(--muted); cursor: pointer; font-family: inherit; transition: all .15s; display: flex; align-items: center; gap: 6px; }
+.add-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
+.start-btn { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 9px 22px; font-size: 13.5px; font-weight: 600; cursor: pointer; font-family: inherit; transition: opacity .15s; letter-spacing: -.01em; }
+.start-btn:hover { opacity: .88; }
+
+.review-section { display: none; }
+.review-section.active { display: block; }
+.q-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px; overflow: hidden; transition: box-shadow .2s; }
+.q-card.open { box-shadow: 0 2px 16px rgba(45,74,122,.08); }
+.q-card-header { display: flex; align-items: center; gap: 12px; padding: 13px 18px; cursor: pointer; background: #faf9f5; transition: background .15s; user-select: none; }
+.q-card-header:hover { background: #f2f0e8; }
+.q-card.open .q-card-header { background: #f5f3ec; border-bottom: 1px solid var(--border-soft); }
+.q-badge { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.q-meta { flex: 1; min-width: 0; }
+.q-topic { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.q-wrong { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+.e-badge { font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; flex-shrink: 0; cursor: pointer; border: none; font-family: inherit; }
+.e-badge.none { background: #eee9df; color: var(--muted); }
+.e-badge.rushing { background: var(--rush-bg); color: var(--rush); }
+.e-badge.computation { background: var(--compute-bg); color: var(--compute); }
+.e-badge.knowledge { background: var(--knowledge-bg); color: var(--knowledge); }
+.e-badge.misread { background: var(--misread-bg); color: var(--misread); }
+.q-done { font-size: 11.5px; font-weight: 700; color: var(--knowledge); opacity: 0; white-space: nowrap; transition: opacity .2s; flex-shrink: 0; }
+.q-done.show { opacity: 1; }
+.chevron { color: var(--muted); font-size: 11px; transition: transform .2s; flex-shrink: 0; }
+.q-card.open .chevron { transform: rotate(180deg); }
+.q-card-body { display: none; padding: 20px 22px 24px; }
+.q-card.open .q-card-body { display: block; }
+.error-picker { margin-bottom: 20px; }
+.picker-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 8px; }
+.picker-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.pick-btn { padding: 5px 13px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; cursor: pointer; border: 2px solid transparent; font-family: inherit; transition: all .15s; opacity: .5; }
+.pick-btn:hover { opacity: .8; }
+.pick-btn.selected { opacity: 1; }
+.pick-btn.rushing { background: var(--rush-bg); color: var(--rush); border-color: var(--rush); }
+.pick-btn.computation { background: var(--compute-bg); color: var(--compute); border-color: var(--compute); }
+.pick-btn.knowledge { background: var(--knowledge-bg); color: var(--knowledge); border-color: var(--knowledge); }
+.pick-btn.misread { background: var(--misread-bg); color: var(--misread); border-color: var(--misread); }
+.fq-list { display: flex; flex-direction: column; gap: 18px; }
+.fq { display: flex; gap: 14px; }
+.fq-num { width: 26px; height: 26px; border-radius: 50%; background: var(--accent-bg); color: var(--accent); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.fq-num.star { background: var(--gold-bg); color: var(--gold); font-size: 13px; }
+.fq-body { flex: 1; }
+.fq-label { font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.fq-hint { font-size: 11.5px; color: var(--muted); margin-bottom: 7px; }
+.fq-ta { width: 100%; min-height: 72px; resize: vertical; border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; font-size: 13.5px; font-family: inherit; color: var(--text); background: #faf9f5; line-height: 1.55; transition: border-color .15s, background .15s; }
+.fq-ta:focus { outline: none; border-color: var(--accent); background: #fff; }
+.fq-ta.gold:focus { border-color: var(--gold); background: #fffdf5; }
+.fq-ta::placeholder { color: #c0bcb2; }
+.star-divider { border: none; border-top: 1.5px dashed var(--gold-border); margin: 6px 0 2px; }
+
+.summary-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-top: 20px; display: none; }
+.summary-card.active { display: block; }
+.summary-title { font-size: 14px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+.pattern-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
+.pt { border-radius: 12px; padding: 16px 12px; text-align: center; }
+.pt.rushing { background: var(--rush-bg); }
+.pt.computation { background: var(--compute-bg); }
+.pt.knowledge { background: var(--knowledge-bg); }
+.pt.misread { background: var(--misread-bg); }
+.pt-count { font-size: 32px; font-weight: 800; line-height: 1; margin-bottom: 4px; }
+.pt.rushing .pt-count { color: var(--rush); }
+.pt.computation .pt-count { color: var(--compute); }
+.pt.knowledge .pt-count { color: var(--knowledge); }
+.pt.misread .pt-count { color: var(--misread); }
+.pt-name { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--text); opacity: .6; }
+.commit-wrap { border-top: 1px solid var(--border-soft); padding-top: 18px; }
+.commit-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 8px; }
+.commit-ta { width: 100%; min-height: 80px; resize: vertical; border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; font-size: 13.5px; font-family: inherit; color: var(--text); background: #faf9f5; line-height: 1.55; }
+.commit-ta:focus { outline: none; border-color: var(--accent); background: #fff; }
+.commit-ta::placeholder { color: #c0bcb2; }
+.reset-link { display: block; text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 20px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.reset-link:hover { color: var(--accent); }
+
+@media (max-width: 580px) {
+  .header { padding: 20px; }
+  .header-fields { gap: 10px; }
+  .hf-input { min-width: 100px; }
+  .main { padding: 16px 14px 60px; }
+  .row-inputs { grid-template-columns: 1fr; }
+  .pattern-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-card-header { padding: 12px 14px; }
+  .q-card-body { padding: 16px 16px 20px; }
+  .setup-card { padding: 18px 16px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-top">
+    <div class="header-title">Test Review</div>
+    <div class="header-subtitle">5-question framework</div>
+  </div>
+  <div class="header-fields">
+    <div class="hf"><div class="hf-label">Student</div><input class="hf-input" id="hStudent" placeholder="Student name" type="text"></div>
+    <div class="hf"><div class="hf-label">Subject &amp; grade</div><input class="hf-input" id="hSubject" placeholder="e.g. Math Grade 5" type="text"></div>
+    <div class="hf"><div class="hf-label">Score</div><input class="hf-input" id="hScore" placeholder="e.g. 74%" type="text" style="min-width:80px"></div>
+    <div class="hf"><div class="hf-label">Date</div><input class="hf-input" id="hDate" type="date" style="min-width:140px"></div>
+  </div>
+  <div class="progress-row" id="progressRow">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText"></div>
+  </div>
+</div>
+<div class="main">
+  <div class="setup-card" id="setupCard">
+    <div class="section-label">Missed questions to review</div>
+    <div class="setup-rows" id="setupRows"></div>
+    <div class="setup-footer">
+      <button class="add-btn" id="addBtn">+ Add question</button>
+      <button class="start-btn" id="startBtn">Start Review →</button>
+    </div>
+  </div>
+  <div class="review-section" id="reviewSection"></div>
+  <div class="summary-card" id="summaryCard">
+    <div class="summary-title">🔍 Pattern — where the points are going</div>
+    <div class="pattern-grid">
+      <div class="pt rushing"><div class="pt-count" id="cRushing">0</div><div class="pt-name">Rushing</div></div>
+      <div class="pt computation"><div class="pt-count" id="cComputation">0</div><div class="pt-name">Computation</div></div>
+      <div class="pt knowledge"><div class="pt-count" id="cKnowledge">0</div><div class="pt-name">Knowledge Gap</div></div>
+      <div class="pt misread"><div class="pt-count" id="cMisread">0</div><div class="pt-name">Misread</div></div>
+    </div>
+    <div class="commit-wrap">
+      <div class="commit-label">One thing I commit to changing before the next test</div>
+      <textarea class="commit-ta" placeholder="Based on the pattern above — what's the one shift that will make the biggest difference?"></textarea>
+    </div>
+  </div>
+  <span class="reset-link" id="resetLink" style="display:none" onclick="resetAll()">← Start over with a new test</span>
+</div>
+<script>
+let qs = [];
+let errors = {};
+let filled = {};
+const ERROR_TYPES = ['rushing','computation','knowledge','misread'];
+const ERROR_LABELS = { rushing:'Rushing', computation:'Computation', knowledge:'Knowledge Gap', misread:'Misread' };
+const FRAMEWORK = [
+  { label: 'What was this question trying to teach me?', hint: 'What concept or skill is this question actually testing?', ph: 'e.g. How to apply the order of operations when there are brackets…', gold: false },
+  { label: 'What mistake did I actually make?', hint: 'Be specific — method, calculation, a word you missed?', ph: 'e.g. I subtracted instead of divided. I picked the closest-looking answer without checking…', gold: false },
+  { label: 'How should I think about this type of question next time?', hint: 'What\\'s the mental rule or check you\\'d run through?', ph: 'e.g. Always re-read what the question is actually asking before I start solving…', gold: false },
+  { label: 'What will I actually do differently?', hint: 'A specific action — not just "be more careful"', ph: 'e.g. Underline the key operation word in every question before I write anything…', gold: false },
+  { label: 'How would an A-grade student approach this question?', hint: 'Think like the top student — what habits, checks or thinking would they use?', ph: 'e.g. They\\'d read it twice, eliminate obviously wrong answers, work backward to verify…', gold: true }
+];
+(function init() {
+  document.getElementById('hDate').value = new Date().toISOString().slice(0,10);
+  addRow(); addRow(); addRow();
+  document.getElementById('addBtn').addEventListener('click', addRow);
+  document.getElementById('startBtn').addEventListener('click', startReview);
+})();
+function addRow(topic='', wrong='') { qs.push({ topic, wrong }); renderSetup(); }
+function removeRow(i) { if (qs.length <= 1) return; qs.splice(i, 1); renderSetup(); }
+function renderSetup() {
+  const container = document.getElementById('setupRows');
+  container.innerHTML = '';
+  qs.forEach((q, i) => {
+    const row = document.createElement('div');
+    row.className = 'setup-row';
+    row.innerHTML = '<div class="row-num">' + (i+1) + '</div><div class="row-inputs"><input class="setup-input" placeholder="Question topic (e.g. Dividing fractions)" value="' + esc(q.topic) + '" oninput="qs[' + i + '].topic=this.value"><input class="setup-input" placeholder="What they got wrong / answered" value="' + esc(q.wrong) + '" oninput="qs[' + i + '].wrong=this.value"></div>' + (qs.length > 1 ? '<button class="del-btn" onclick="removeRow(' + i + ')" title="Remove">×</button>' : '<div style="width:27px"></div>');
+    container.appendChild(row);
+  });
+}
+function esc(str) { return (str||'').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function startReview() {
+  const valid = qs.filter(q => q.topic.trim());
+  if (!valid.length) { alert('Add at least one missed question first.'); return; }
+  qs = valid;
+  buildReviewCards();
+  document.getElementById('setupCard').style.display = 'none';
+  document.getElementById('reviewSection').classList.add('active');
+  document.getElementById('summaryCard').classList.add('active');
+  document.getElementById('progressRow').style.display = 'block';
+  document.getElementById('resetLink').style.display = 'block';
+  updateProgress(); updatePattern(); toggleCard(0);
+}
+function buildReviewCards() {
+  const section = document.getElementById('reviewSection');
+  section.innerHTML = '';
+  qs.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'qc-' + qi;
+    let body = '<div class="q-card-header" onclick="toggleCard(' + qi + ')"><div class="q-badge">' + (qi+1) + '</div><div class="q-meta"><div class="q-topic">' + (esc(q.topic) || 'Question ' + (qi+1)) + '</div>' + (q.wrong ? '<div class="q-wrong">Got: ' + esc(q.wrong) + '</div>' : '') + '</div><button class="e-badge none" id="eb-' + qi + '" onclick="cycleError(event,' + qi + ')">Tag error</button><div class="q-done" id="qd-' + qi + '">✓ Done</div><div class="chevron">▾</div></div>';
+    body += '<div class="q-card-body"><div class="error-picker"><div class="picker-label">What kind of mistake was this?</div><div class="picker-btns">' + ERROR_TYPES.map(t => '<button class="pick-btn ' + t + '" id="pb-' + qi + '-' + t + '" onclick="setError(' + qi + ',\\'' + t + '\\')">' + ERROR_LABELS[t] + '</button>').join('') + '</div></div><div class="fq-list">';
+    FRAMEWORK.forEach((fq, fi) => {
+      body += (fi === 4 ? '<hr class="star-divider">' : '') + '<div class="fq"><div class="fq-num ' + (fq.gold ? 'star' : '') + '">' + (fq.gold ? '★' : fi+1) + '</div><div class="fq-body"><div class="fq-label">' + fq.label + '</div><div class="fq-hint">' + fq.hint + '</div><textarea class="fq-ta ' + (fq.gold ? 'gold' : '') + '" id="ta-' + qi + '-' + fi + '" placeholder="' + fq.ph + '" oninput="onTextInput(' + qi + ',' + fi + ',this)"></textarea></div></div>';
+    });
+    body += '</div></div>';
+    card.innerHTML = body;
+    section.appendChild(card);
+  });
+}
+function toggleCard(qi) { const card = document.getElementById('qc-' + qi); if (card) card.classList.toggle('open'); }
+function setError(qi, type) {
+  errors[qi] = type;
+  const badge = document.getElementById('eb-' + qi);
+  badge.className = 'e-badge ' + type;
+  badge.textContent = ERROR_LABELS[type];
+  ERROR_TYPES.forEach(t => { const btn = document.getElementById('pb-' + qi + '-' + t); if (btn) btn.classList.toggle('selected', t === type); });
+  updatePattern(); checkDone(qi);
+}
+function cycleError(e, qi) { e.stopPropagation(); const cur = errors[qi]; const idx = cur ? ERROR_TYPES.indexOf(cur) : -1; setError(qi, ERROR_TYPES[(idx+1) % ERROR_TYPES.length]); }
+function onTextInput(qi, fi, el) { if (!filled[qi]) filled[qi] = {}; filled[qi][fi] = el.value.trim().length > 0; checkDone(qi); updateProgress(); }
+function checkDone(qi) { const f = filled[qi] || {}; const fieldsDone = Object.values(f).filter(Boolean).length; const done = fieldsDone >= 4 && !!errors[qi]; const el = document.getElementById('qd-' + qi); if (el) el.classList.toggle('show', done); }
+function updateProgress() { const total = qs.length * FRAMEWORK.length; let count = 0; qs.forEach((_, qi) => { const f = filled[qi] || {}; count += Object.values(f).filter(Boolean).length; }); const pct = total ? Math.round(count / total * 100) : 0; document.getElementById('progressFill').style.width = pct + '%'; document.getElementById('progressText').textContent = count + ' of ' + total + ' fields complete'; }
+function updatePattern() { const counts = { rushing:0, computation:0, knowledge:0, misread:0 }; Object.values(errors).forEach(t => { if (counts[t] !== undefined) counts[t]++; }); document.getElementById('cRushing').textContent = counts.rushing; document.getElementById('cComputation').textContent = counts.computation; document.getElementById('cKnowledge').textContent = counts.knowledge; document.getElementById('cMisread').textContent = counts.misread; }
+function resetAll() { if (!confirm('Start over with a new test? All entries will be cleared.')) return; qs = []; errors = {}; filled = {}; document.getElementById('reviewSection').innerHTML = ''; document.getElementById('reviewSection').classList.remove('active'); document.getElementById('summaryCard').classList.remove('active'); document.getElementById('progressRow').style.display = 'none'; document.getElementById('resetLink').style.display = 'none'; document.getElementById('setupCard').style.display = 'block'; document.getElementById('hStudent').value = ''; document.getElementById('hSubject').value = ''; document.getElementById('hScore').value = ''; addRow(); addRow(); addRow(); }
+<\/script>
+</body>
+</html>
+`;
+  document.getElementById('frame-planner').srcdoc = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Weekly Planner</title>
+<style>
+  :root{ --ink:#1c2430; --ink-soft:#5a6472; --paper:#f7f5f0; --card:#ffffff; --accent:#2d6a63; --accent-soft:#e4efec; --line:#e3ded3; }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;line-height:1.5;padding:28px 16px 70px;}
+  .wrap{max-width:1180px;margin:0 auto;}
+  .hero{background:linear-gradient(135deg,var(--accent) 0%,#1f4b46 100%);color:#fff;border-radius:16px;padding:26px 30px;margin-bottom:20px;}
+  .hero-kicker{text-transform:uppercase;letter-spacing:2px;font-size:11px;opacity:.75;font-weight:700;}
+  .hero h1{margin:6px 0 4px;font-size:28px;letter-spacing:-0.5px;}
+  .hero p{margin:0;font-size:14px;opacity:.88;max-width:600px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:18px;}
+  .card h2{font-size:15px;margin:0 0 12px;}
+  .hint{font-size:12.5px;color:var(--ink-soft);margin:0 0 12px;}
+  .cat-list{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;}
+  .cat-chip{display:flex;align-items:center;gap:8px;border-radius:20px;padding:7px 10px 7px 12px;}
+  .cat-chip input{border:none;background:transparent;font-size:13.5px;font-weight:700;width:90px;color:inherit;}
+  .cat-chip input:focus{outline:none;}
+  .cat-chip .del{border:none;background:rgba(0,0,0,0.08);border-radius:50%;width:20px;height:20px;cursor:pointer;font-size:11px;color:inherit;flex:none;}
+  .cat-chip .del:hover{background:rgba(0,0,0,0.18);}
+  .add-cat-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:14px;}
+  .add-cat-row input[type=text]{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px;width:160px;}
+  .swatch-row{display:flex;gap:6px;}
+  .swatch-pick{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;}
+  .swatch-pick.selected{border-color:var(--ink);}
+  .btn{border:none;border-radius:8px;padding:9px 16px;font-size:13.5px;font-weight:700;cursor:pointer;}
+  .btn-add-cat{background:var(--accent);color:#fff;}
+  .btn-add-cat:hover{background:#255a53;}
+  .form-row{display:grid;grid-template-columns:1fr 1.6fr 1fr 1fr 1.4fr auto;gap:10px;align-items:end;}
+  .form-row label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-soft);margin-bottom:5px;}
+  .form-row select,.form-row input[type=text],.form-row input[type=time]{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:14px;font-family:inherit;color:var(--ink);background:#fdfcfa;}
+  .cat-buttons{display:flex;gap:6px;flex-wrap:wrap;}
+  .cat-btn{border:2px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;font-weight:700;cursor:pointer;background:#fdfcfa;color:var(--ink-soft);text-align:center;}
+  .btn-add{background:var(--accent);color:#fff;height:38px;}
+  .btn-add:hover{background:#255a53;}
+  .grid-wrap{overflow-x:auto;}
+  .week-grid{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;min-width:1050px;}
+  .day-col{background:#fdfcfa;border:1px solid var(--line);border-radius:12px;padding:10px;min-height:220px;}
+  .day-col h3{font-size:13px;margin:0 0 8px;text-align:center;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:6px;}
+  .entry{border-radius:8px;padding:7px 9px;margin-bottom:6px;font-size:12.5px;position:relative;}
+  .entry .time{font-weight:800;display:block;}
+  .entry .act{display:block;}
+  .entry .del{position:absolute;top:4px;right:6px;background:none;border:none;cursor:pointer;font-size:11px;color:inherit;opacity:.6;}
+  .entry .del:hover{opacity:1;}
+  .empty-hint{font-size:11.5px;color:var(--ink-soft);text-align:center;margin-top:20px;opacity:.7;}
+  .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px;}
+  .btn-secondary{background:#fff;color:var(--ink);border:1px solid var(--line);}
+  .btn-secondary:hover{background:#f0ede6;}
+  .btn-primary{background:var(--accent);color:#fff;}
+  .btn-primary:hover{background:#255a53;}
+  #promptBox{display:none;margin-top:18px;}
+  #promptOutput{width:100%;min-height:220px;border:1px solid var(--line);border-radius:10px;padding:14px;font-family:"Segoe UI",monospace;font-size:13px;color:var(--ink);background:#fdfcfa;}
+  .copy-note{font-size:12px;color:var(--ink-soft);margin-top:6px;}
+  footer{text-align:center;font-size:12px;color:var(--ink-soft);margin-top:14px;}
+  @media print{ body{background:#fff;} .card{border:1px solid #ddd;} .form-row,.add-cat-row,.actions,.entry .del,.cat-chip .del{display:none !important;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-kicker">Project Systems</div>
+    <h1>My Weekly Planner</h1>
+    <p>Make your own categories, add what actually fills your week, and see it laid out Monday to Sunday.</p>
+  </div>
+  <div class="card">
+    <h2>My categories</h2>
+    <p class="hint">Rename any of these, delete ones you don't need, or add your own below.</p>
+    <div class="cat-list" id="catList"></div>
+    <div class="add-cat-row">
+      <input type="text" id="newCatName" placeholder="New category name (e.g. Sports, Friends, Chores)">
+      <div class="swatch-row" id="swatchRow"></div>
+      <button class="btn btn-add-cat" onclick="addCategory()">+ Add category</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Add something to your week</h2>
+    <div class="form-row">
+      <div><label>Day</label><select id="inputDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
+      <div><label>What is it?</label><input type="text" id="inputActivity" placeholder="e.g. Homework, Soccer practice, Hang with friends"></div>
+      <div><label>Start time</label><input type="time" id="inputStart" value="15:30"></div>
+      <div><label>End time (optional)</label><input type="time" id="inputEnd"></div>
+      <div><label>Category</label><div class="cat-buttons" id="catButtons"></div></div>
+      <div><button class="btn btn-add" onclick="addEntry()">+ Add</button></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>My Week</h2>
+    <div class="grid-wrap"><div class="week-grid" id="weekGrid"></div></div>
+  </div>
+  <div class="actions">
+    <button class="btn btn-secondary" onclick="window.print()">Print / Save as PDF</button>
+    <button class="btn btn-secondary" onclick="downloadSnapshot()">Download my schedule</button>
+    <button class="btn btn-primary" onclick="generatePrompt()">Generate Prompt</button>
+  </div>
+  <div class="card" id="promptBox">
+    <h2>Copy this into Claude</h2>
+    <textarea id="promptOutput" readonly></textarea>
+    <div class="copy-note">Click inside the box, select all, and copy — or use the button below.</div>
+    <div class="actions" style="margin-top:10px;"><button class="btn btn-secondary" onclick="copyPrompt()">Copy to clipboard</button></div>
+  </div>
+  <footer>My Weekly Planner — Project Systems</footer>
+</div>
+<script>
+  const days = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+  const palette = [
+    {bg:"#ece8fb",accent:"#7c6fc9",text:"#453a8c"},{bg:"#e6f1fb",accent:"#4a90d9",text:"#2c5d8f"},
+    {bg:"#fbe9e3",accent:"#e07a4f",text:"#a04a29"},{bg:"#eaf6ea",accent:"#5cb85c",text:"#3a7d3a"},
+    {bg:"#fbe6ee",accent:"#d97ea3",text:"#973f5f"},{bg:"#fdf3cf",accent:"#c9a227",text:"#83660f"},
+    {bg:"#e1f0ec",accent:"#2f9e82",text:"#1f6b57"},{bg:"#fdece0",accent:"#e0955a",text:"#9c5f28"}
+  ];
+  let categories = [{id:"school",name:"School",colorIdx:1},{id:"activities",name:"Activities",colorIdx:2},{id:"free",name:"Free Time",colorIdx:3}];
+  let entries = [];
+  let activeCat = categories[0].id;
+  let selectedSwatch = 0;
+  let catCounter = 0;
+  function renderSwatchRow(){ const row = document.getElementById('swatchRow'); row.innerHTML = palette.map((c,i) => '<div class="swatch-pick ' + (i===selectedSwatch?'selected':'') + '" style="background:' + c.accent + '" onclick="pickSwatch(' + i + ')"></div>').join(""); }
+  function pickSwatch(i){ selectedSwatch = i; renderSwatchRow(); }
+  function addCategory(){ const nameInput = document.getElementById('newCatName'); const name = nameInput.value.trim(); if(!name) return; const id = "cat" + (catCounter++); categories.push({id,name,colorIdx:selectedSwatch}); nameInput.value = ""; renderCategories(); renderCatButtons(); render(); }
+  function renameCategory(id,value){ const cat = categories.find(c=>c.id===id); if(cat) cat.name=value; renderCatButtons(); render(); }
+  function deleteCategory(id){ if(!confirm("Delete this category? Any activities in it will be removed too.")) return; categories=categories.filter(c=>c.id!==id); entries=entries.filter(e=>e.cat!==id); if(activeCat===id) activeCat=categories[0]?categories[0].id:null; renderCategories(); renderCatButtons(); render(); }
+  function renderCategories(){ const list=document.getElementById('catList'); list.innerHTML=categories.map(c=>{ const col=palette[c.colorIdx]; return '<div class="cat-chip" style="background:' + col.bg + ';color:' + col.text + '"><input type="text" value="' + escHtml(c.name) + '" onchange="renameCategory(\\'' + c.id + '\\',this.value)"><button class="del" onclick="deleteCategory(\\'' + c.id + '\\')">✕</button></div>'; }).join(""); }
+  function renderCatButtons(){ const wrap=document.getElementById('catButtons'); wrap.innerHTML=categories.map(c=>{ const col=palette[c.colorIdx]; const isActive=c.id===activeCat; const style=isActive?('background:' + col.accent + ';border-color:' + col.accent + ';color:#fff;'):('background:#fdfcfa;border-color:' + col.accent + ';color:' + col.text + ';'); return '<div class="cat-btn" style="' + style + '" onclick="selectCat(\\'' + c.id + '\\')">' + escHtml(c.name) + '</div>'; }).join(""); }
+  function selectCat(id){ activeCat=id; renderCatButtons(); }
+  function buildGridSkeleton(){ const grid=document.getElementById('weekGrid'); grid.innerHTML=""; days.forEach(day=>{ const col=document.createElement('div'); col.className='day-col'; col.dataset.day=day; col.innerHTML='<h3>' + day + '</h3><div class="entries-list"></div>'; grid.appendChild(col); }); }
+  function timeStr(t){ if(!t) return ""; const [h,m]=t.split(':'); const hour=Number(h); const suffix=hour>=12?"pm":"am"; const h12=hour%12===0?12:hour%12; return h12 + ':' + m + suffix; }
+  function addEntry(){ const day=document.getElementById('inputDay').value; const activity=document.getElementById('inputActivity').value.trim(); const start=document.getElementById('inputStart').value; const end=document.getElementById('inputEnd').value; if(!activity||!start||!activeCat) return; entries.push({day,activity,start,end,cat:activeCat}); document.getElementById('inputActivity').value=""; render(); }
+  function removeEntry(idx){ entries.splice(idx,1); render(); }
+  function catById(id){ return categories.find(c=>c.id===id); }
+  function render(){ buildGridSkeleton(); days.forEach(day=>{ const col=document.querySelector('.day-col[data-day="' + day + '"] .entries-list'); const dayEntries=entries.map((e,i)=>Object.assign({},e,{idx:i})).filter(e=>e.day===day).sort((a,b)=>a.start.localeCompare(b.start)); if(dayEntries.length===0){ col.innerHTML='<div class="empty-hint">Nothing yet</div>'; return; } col.innerHTML=dayEntries.map(e=>{ const cat=catById(e.cat); const col2=cat?palette[cat.colorIdx]:{bg:"#eee",text:"#555"}; return '<div class="entry" style="background:' + col2.bg + ';color:' + col2.text + '"><button class="del" onclick="removeEntry(' + e.idx + ')">✕</button><span class="time">' + timeStr(e.start) + (e.end?" – "+timeStr(e.end):"") + '</span><span class="act">' + escHtml(e.activity) + '</span></div>'; }).join(""); }); }
+  function escHtml(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function generatePrompt(){ let text="Here is my weekly schedule input, organized by day. Each activity is tagged with its category (" + categories.map(c=>c.name).join(", ") + "). Please build my final weekly schedule from this — respect all fixed times exactly as given, keep it realistic for a student's energy and focus, and flag any real time conflicts you notice.\\n\\n"; days.forEach(day=>{ const dayEntries=entries.filter(e=>e.day===day).sort((a,b)=>a.start.localeCompare(b.start)); text+=day+":\\n"; if(dayEntries.length===0){ text+="  (nothing entered yet)\\n"; } else { dayEntries.forEach(e=>{ const cat=catById(e.cat); text+="  [" + (cat?cat.name:"Uncategorized") + "] " + timeStr(e.start) + (e.end?" - "+timeStr(e.end):"") + " — " + e.activity + "\\n"; }); } text+="\\n"; }); document.getElementById('promptOutput').value=text; document.getElementById('promptBox').style.display='block'; document.getElementById('promptBox').scrollIntoView({behavior:'smooth'}); }
+  function copyPrompt(){ const box=document.getElementById('promptOutput'); box.select(); document.execCommand('copy'); }
+  function downloadSnapshot(){ let rows=""; days.forEach(day=>{ const dayEntries=entries.filter(e=>e.day===day).sort((a,b)=>a.start.localeCompare(b.start)); const items=dayEntries.map(e=>{ const cat=catById(e.cat); const col2=cat?palette[cat.colorIdx]:{bg:"#eee",text:"#555"}; return '<div class="entry" style="background:' + col2.bg + ';color:' + col2.text + '"><span class="time">' + timeStr(e.start) + (e.end?" – "+timeStr(e.end):"") + '</span><span class="act">' + escHtml(e.activity) + '</span></div>'; }).join("")||'<div class="empty-hint">Nothing yet</div>'; rows+='<div class="day-col"><h3>' + day + '</h3>' + items + '</div>'; }); const html='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>My Weekly Planner</title><style>body{font-family:"Segoe UI",Arial,sans-serif;background:#f7f5f0;color:#1c2430;padding:24px;}.week-grid{display:grid;grid-template-columns:repeat(7,minmax(140px,1fr));gap:10px;overflow-x:auto;}.day-col{background:#fdfcfa;border:1px solid #e3ded3;border-radius:12px;padding:10px;min-width:140px;}.day-col h3{font-size:13px;margin:0 0 8px;text-align:center;border-bottom:1px solid #e3ded3;padding-bottom:6px;}.entry{border-radius:8px;padding:7px 9px;margin-bottom:6px;font-size:12.5px;}.time{font-weight:800;display:block;}.empty-hint{font-size:11.5px;color:#5a6472;text-align:center;margin-top:20px;}</style></head><body><h1>My Weekly Planner</h1><div class="week-grid">' + rows + '</div></body></html>'; const blob=new Blob([html],{type:"text/html"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="My-Weekly-Planner.html"; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); }
+  renderSwatchRow(); renderCategories(); renderCatButtons(); buildGridSkeleton();
+<\/script>
+</body>
+</html>
+`;
+</script>
+
+</body>
+</html>
